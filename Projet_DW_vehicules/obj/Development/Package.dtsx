@@ -1,0 +1,2846 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/16/2025 12:04:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="PC"
+  DTS:CreatorName="PC\khalil"
+  DTS:DTSID="{7472AB1C-F501-41C5-9EDB-42C812B1739F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{796BAC9A-0711-4640-A93C-DE634776D0D4}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Tâche de flux de données"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{63E2F32C-4EC3-49FA-8C0C-5CC51228D76D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche de flux de données"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Tâche de flux de données\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée].Columns[Day_Month_Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="Day_Month_Year"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day_Month_Year]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[TRIM](#{Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day_Month_Year]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(Day_Month_Year)</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\Dates"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1033"
+              name="Dates"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\Dates.Connections[FlatFileConnection]"
+                  connectionManagerID="{14715520-9C22-47FB-89ED-9791709FB9B6}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[Dates]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Date_PK]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_PK]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Date_PK]"
+                      name="Date_PK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Date]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Date]"
+                      name="Date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day_Month_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Day_Month_Year]"
+                      length="250"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day_Month_Year]"
+                      name="Day_Month_Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Year]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Semester]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[ID_Semester]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Semester]"
+                      name="ID_Semester"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Semester]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Semester]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Semester]"
+                      name="Semester"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[ID_Quarter]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Quarter]"
+                      name="ID_Quarter"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Quarter]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Quarter]"
+                      name="Quarter"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[ID_Month]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Month]"
+                      name="ID_Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Month]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Month]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Lib_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Lib_Month]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Lib_Month]"
+                      name="Lib_Month"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Day]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day]"
+                      name="Day"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Id_Lib_Day]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Id_Lib_Day]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Id_Lib_Day]"
+                      name="Id_Lib_Day"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Lib_Day]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Lib_Day]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Lib_Day]"
+                      name="Lib_Day"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Semaine]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Semaine]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Semaine]"
+                      name="Semaine"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[DayOfYear]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[DayOfYear]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[DayOfYear]"
+                      name="DayOfYear"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day_month_lettre]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Day_month_lettre]"
+                      length="250"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day_month_lettre]"
+                      name="Day_month_lettre"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Date_PK]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date_PK" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Day_Month_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="Day_Month_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[ID_Semester]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_Semester" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Semester]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Semester" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[ID_Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[ID_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Lib_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Lib_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Day]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Id_Lib_Day]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Id_Lib_Day" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Lib_Day]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Lib_Day" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Semaine]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Semaine" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[DayOfYear]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DayOfYear" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].ExternalColumns[Day_month_lettre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="Day_month_lettre" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\Dates.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Dates.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\Destination OLE DB Dates"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB Dates"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[Dates]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\Destination OLE DB Dates.Connections[OleDbConnection]"
+                  connectionManagerID="{1740AED0-8B86-4C04-AD2B-2CC5DD1DFA14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[PC.Projet_DW_vehicules]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Date_PK]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Date_PK"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_PK]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Date_PK]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Date"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Date]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Date]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Day_Month_Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="Day_Month_Year"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Day_Month_Year]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day_Month_Year]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Year"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Year]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[ID_Semester]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_Semester"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Semester]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Semester]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Semester]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Semester"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Semester]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Semester]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[ID_Quarter]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_Quarter"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Quarter]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Quarter]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Quarter]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Quarter"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Quarter]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Quarter]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[ID_Month]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ID_Month"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Month]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[ID_Month]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Month]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Month"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Month]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Month]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Lib_Month]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Lib_Month"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Lib_Month]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Lib_Month]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Day]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Day"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Day]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Id_Lib_Day]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Id_Lib_Day"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Id_Lib_Day]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Id_Lib_Day]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Lib_Day]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Lib_Day"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Lib_Day]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Lib_Day]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Semaine]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Semaine"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Semaine]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Semaine]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[DayOfYear]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DayOfYear"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[DayOfYear]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[DayOfYear]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].Columns[Day_month_lettre]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="Day_month_lettre"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Day_month_lettre]"
+                      lineageId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat].Columns[Day_month_lettre]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Date_PK]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date_PK" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Date" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Day_Month_Year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="Day_Month_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Year]"
+                      dataType="i4"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Semester]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_Semester" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Semester]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Semester" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Quarter]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ID_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Lib_Month]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Lib_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Day]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Day" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Id_Lib_Day]"
+                      dataType="i4"
+                      name="Id_Lib_Day" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Lib_Day]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Lib_Day" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Semaine]"
+                      dataType="i4"
+                      name="Semaine" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[DayOfYear]"
+                      dataType="i4"
+                      name="DayOfYear" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB].ExternalColumns[Day_month_lettre]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="Day_month_lettre" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Destination OLE DB Dates.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB Dates.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB Dates.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB Dates.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\Destination OLE DB locations"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB locations"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[locations]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\Destination OLE DB locations.Connections[OleDbConnection]"
+                  connectionManagerID="{1740AED0-8B86-4C04-AD2B-2CC5DD1DFA14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[PC.Projet_DW_vehicules]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].Columns[location_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="location_id"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[location_id]"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[location_id]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].Columns[region]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="region"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[region]"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[region]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].Columns[country]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="country"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[country]"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[country]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].Columns[population]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="population"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[population]"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[population]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].Columns[density]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="density"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[density]"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[density]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[location_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="location_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[region]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="region" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[country]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[population]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="population" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB].ExternalColumns[density]"
+                      dataType="numeric"
+                      name="density"
+                      precision="10"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Destination OLE DB locations.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB locations.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB locations.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB locations.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\Destination OLE DB MD"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB MD"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[MD]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\Destination OLE DB MD.Connections[OleDbConnection]"
+                  connectionManagerID="{1740AED0-8B86-4C04-AD2B-2CC5DD1DFA14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[PC.Projet_DW_vehicules]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].Columns[make_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="make_id"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].ExternalColumns[make_id]"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_id]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].Columns[make_name]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="make_name"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].ExternalColumns[make_name]"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_name]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].Columns[make_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="make_type"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].ExternalColumns[make_type]"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_type]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].ExternalColumns[make_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="make_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].ExternalColumns[make_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="make_name" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB].ExternalColumns[make_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="make_type" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Destination OLE DB MD.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB MD.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB MD.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB MD.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB MD.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\Destination OLE DB SV"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB SV"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[SV]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\Destination OLE DB SV.Connections[OleDbConnection]"
+                  connectionManagerID="{1740AED0-8B86-4C04-AD2B-2CC5DD1DFA14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[PC.Projet_DW_vehicules]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[vehicle_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="vehicle_id"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[vehicle_id]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_id]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[vehicle_type]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="vehicle_type"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[vehicle_type]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_type]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[make_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="make_id"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[make_id]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[make_id]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[model_year]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="model_year"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[model_year]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[model_year]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[vehicle_desc]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="vehicle_desc"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[vehicle_desc]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_desc]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[color]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="color"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[color]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[color]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[date_stolen]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="date_stolen"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[date_stolen]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[date_stolen]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[location_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="location_id"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[location_id]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[location_id]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].Columns[price]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="price"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[price]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[price]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[vehicle_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="vehicle_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[vehicle_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="vehicle_type" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[make_id]"
+                      dataType="numeric"
+                      name="make_id"
+                      precision="5"
+                      scale="1" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[model_year]"
+                      dataType="numeric"
+                      name="model_year"
+                      precision="5"
+                      scale="1" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[vehicle_desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="vehicle_desc" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[color]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="color" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[date_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="date_stolen" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[location_id]"
+                      dataType="i4"
+                      name="location_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB].ExternalColumns[price]"
+                      dataType="i4"
+                      name="price" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Destination OLE DB SV.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB SV.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SV.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB SV.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\Destination OLE DB SVDDD"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB SVDDD"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[SVDDD]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Connections[OleDbConnection]"
+                  connectionManagerID="{1740AED0-8B86-4C04-AD2B-2CC5DD1DFA14}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[PC.Projet_DW_vehicules]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].Columns[Table]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Table"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].ExternalColumns[Table]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Table]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].Columns[Field]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Field"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].ExternalColumns[Field]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Field]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].Columns[Description]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="250"
+                      cachedName="Description"
+                      externalMetadataColumnId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].ExternalColumns[Description]"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Description]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].ExternalColumns[Table]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Table" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].ExternalColumns[Field]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Field" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB].ExternalColumns[Description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="Description" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\locations"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1033"
+              name="locations"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\locations.Connections[FlatFileConnection]"
+                  connectionManagerID="{8EEC6BA3-21A6-4248-A851-C8B8B71BB306}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[locations]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[location_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[location_id]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[location_id]"
+                      name="location_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[region]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[region]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[region]"
+                      name="region"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[country]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[country]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[country]"
+                      name="country"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[population]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[population]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[population]"
+                      name="population"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[density]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[density]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].Columns[density]"
+                      name="density"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[location_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="location_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[region]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="region" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[country]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[population]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="population" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat].ExternalColumns[density]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="density" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\locations.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\locations.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\locations.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\make_details"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1033"
+              name="make_details"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\make_details.Connections[FlatFileConnection]"
+                  connectionManagerID="{6759DD9A-1D4B-4DEF-8F67-3AB3DB757F59}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[make_details]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].ExternalColumns[make_id]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_id]"
+                      name="make_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_name]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].ExternalColumns[make_name]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_name]"
+                      name="make_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_type]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].ExternalColumns[make_type]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].Columns[make_type]"
+                      name="make_type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].ExternalColumns[make_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="make_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].ExternalColumns[make_name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="make_name" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat].ExternalColumns[make_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="make_type" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\make_details.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\make_details.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\make_details.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\stolen_vehicles"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1033"
+              name="stolen_vehicles"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\stolen_vehicles.Connections[FlatFileConnection]"
+                  connectionManagerID="{A4AD63C9-E22A-4661-9929-060985CDC663}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[stolen_vehicles]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[vehicle_id]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_id]"
+                      name="vehicle_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_type]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[vehicle_type]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_type]"
+                      name="vehicle_type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[make_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[make_id]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[make_id]"
+                      name="make_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[model_year]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[model_year]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[model_year]"
+                      name="model_year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_desc]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[vehicle_desc]"
+                      length="250"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[vehicle_desc]"
+                      name="vehicle_desc"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[color]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[color]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[color]"
+                      name="color"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[date_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[date_stolen]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[date_stolen]"
+                      name="date_stolen"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[location_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[location_id]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[location_id]"
+                      name="location_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[price]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[price]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].Columns[price]"
+                      name="price"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[vehicle_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="vehicle_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[vehicle_type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="vehicle_type" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[make_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="make_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[model_year]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="model_year" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[vehicle_desc]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="vehicle_desc" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[color]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="color" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[date_stolen]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="date_stolen" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[location_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="location_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat].ExternalColumns[price]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="price" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1033"
+              name="stolen_vehicles_db_data_dictionary"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Connections[FlatFileConnection]"
+                  connectionManagerID="{0C7001B4-40B9-4960-9306-E4A81E5EA118}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[stolen_vehicles_db_data_dictionary]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Table]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].ExternalColumns[Table]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Table]"
+                      name="Table"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Field]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].ExternalColumns[Field]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Field]"
+                      name="Field"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Description]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].ExternalColumns[Description]"
+                      length="250"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].Columns[Description]"
+                      name="Description"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].ExternalColumns[Table]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Table" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].ExternalColumns[Field]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Field" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat].ExternalColumns[Description]"
+                      codePage="1252"
+                      dataType="str"
+                      length="250"
+                      name="Description" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="1252"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de colonne dérivée]"
+              endId="Package\Tâche de flux de données\Destination OLE DB Dates.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Tâche de flux de données\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat]"
+              endId="Package\Tâche de flux de données\Destination OLE DB SV.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source de fichier plat"
+              startId="Package\Tâche de flux de données\stolen_vehicles.Outputs[Sortie de source de fichier plat]" />
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat1]"
+              endId="Package\Tâche de flux de données\Destination OLE DB SVDDD.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source de fichier plat"
+              startId="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary.Outputs[Sortie de source de fichier plat]" />
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat2]"
+              endId="Package\Tâche de flux de données\Destination OLE DB locations.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source de fichier plat"
+              startId="Package\Tâche de flux de données\locations.Outputs[Sortie de source de fichier plat]" />
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat3]"
+              endId="Package\Tâche de flux de données\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source de fichier plat"
+              startId="Package\Tâche de flux de données\Dates.Outputs[Sortie de source de fichier plat]" />
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat4]"
+              endId="Package\Tâche de flux de données\Destination OLE DB MD.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de source de fichier plat"
+              startId="Package\Tâche de flux de données\make_details.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="197.6,41.6"
+          Id="Package\Tâche de flux de données"
+          TopLeft="102.166661385033,113.833332579997" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Tâche de flux de données">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="105.6,41.6"
+          Id="Package\Tâche de flux de données\Dates"
+          TopLeft="67.2222185493622,24.1703702022927" />
+        <NodeLayout
+          Size="140,41.6"
+          Id="Package\Tâche de flux de données\make_details"
+          TopLeft="371.666646359696,54.5037033246918" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Tâche de flux de données\stolen_vehicles"
+          TopLeft="551.140713381474,52.6222218284784" />
+        <NodeLayout
+          Size="243.2,41.6"
+          Id="Package\Tâche de flux de données\stolen_vehicles_db_data_dictionary"
+          TopLeft="731.055516778045,53.3481477771718" />
+        <NodeLayout
+          Size="190.4,41.6"
+          Id="Package\Tâche de flux de données\Destination OLE DB MD"
+          TopLeft="466.259234318212,211.851850378661" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\Tâche de flux de données\Destination OLE DB SV"
+          TopLeft="776.444402555627,256.148146366926" />
+        <NodeLayout
+          Size="210.4,41.6"
+          Id="Package\Tâche de flux de données\Destination OLE DB SVDDD"
+          TopLeft="625.518484875929,352.44444199359" />
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat]"
+          TopLeft="625.940713381474,94.2222218284784">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="244.503689174152,161.925924538448"
+              Start="0,0"
+              End="244.503689174152,154.425924538448">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,76.9629622692238" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,76.9629622692238"
+                    Point2="0,80.9629622692238"
+                    Point3="4,80.9629622692238" />
+                  <mssgle:LineSegment
+                    End="240.503689174152,80.9629622692238" />
+                  <mssgle:CubicBezierSegment
+                    Point1="240.503689174152,80.9629622692238"
+                    Point2="244.503689174152,80.9629622692238"
+                    Point3="244.503689174152,84.9629622692238" />
+                  <mssgle:LineSegment
+                    End="244.503689174152,154.425924538448" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat1]"
+          TopLeft="852.655516778045,94.9481477771718">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-121.937031902116,257.496294216418"
+              Start="0,0"
+              End="-121.937031902116,249.996294216418">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,124.748147108209" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,124.748147108209"
+                    Point2="0,128.748147108209"
+                    Point3="-4,128.748147108209" />
+                  <mssgle:LineSegment
+                    End="-117.937031902116,128.748147108209" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-117.937031902116,128.748147108209"
+                    Point2="-121.937031902116,128.748147108209"
+                    Point3="-121.937031902116,132.748147108209" />
+                  <mssgle:LineSegment
+                    End="-121.937031902116,249.996294216418" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\Tâche de flux de données\Destination OLE DB Dates"
+          TopLeft="18.9259255717933,275.111109544171" />
+        <NodeLayout
+          Size="215.2,41.6"
+          Id="Package\Tâche de flux de données\Destination OLE DB locations"
+          TopLeft="271.703689538403,289.555553888171" />
+        <NodeLayout
+          Size="119.2,41.6"
+          Id="Package\Tâche de flux de données\locations"
+          TopLeft="206.888878264913,64.2222221217773" />
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat2]"
+          TopLeft="266.488878264913,105.822222121777">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="112.81481127349,183.733331766393"
+              Start="0,0"
+              End="112.81481127349,176.233331766393">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,87.8666658831967" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,87.8666658831967"
+                    Point2="0,91.8666658831967"
+                    Point3="4,91.8666658831967" />
+                  <mssgle:LineSegment
+                    End="108.81481127349,91.8666658831967" />
+                  <mssgle:CubicBezierSegment
+                    Point1="108.81481127349,91.8666658831967"
+                    Point2="112.81481127349,91.8666658831967"
+                    Point3="112.81481127349,95.8666658831967" />
+                  <mssgle:LineSegment
+                    End="112.81481127349,176.233331766393" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Tâche de flux de données\Colonne dérivée"
+          TopLeft="35.1851832627515,153.333332569952" />
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat3]"
+          TopLeft="116.203700906057,65.7703702022927">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,87.5629623676597"
+              Start="0,0"
+              End="0,80.0629623676597">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,80.0629623676597" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de colonne dérivée]"
+          TopLeft="116.055554417272,194.933332569952">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,80.1777769742189"
+              Start="0,0"
+              End="0,72.6777769742189">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,72.6777769742189" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de source de fichier plat4]"
+          TopLeft="441.666646359696,96.1037033246918">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="119.792587958516,115.748147053969"
+              Start="0,0"
+              End="119.792587958516,108.248147053969">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.8740735269844" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,53.8740735269844"
+                    Point2="0,57.8740735269844"
+                    Point3="4,57.8740735269844" />
+                  <mssgle:LineSegment
+                    End="115.792587958516,57.8740735269844" />
+                  <mssgle:CubicBezierSegment
+                    Point1="115.792587958516,57.8740735269844"
+                    Point2="119.792587958516,57.8740735269844"
+                    Point3="119.792587958516,61.8740735269844" />
+                  <mssgle:LineSegment
+                    End="119.792587958516,108.248147053969" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\Destination OLE DB MD">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\Destination OLE DB locations">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\Destination OLE DB SVDDD">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\Destination OLE DB SV">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\Destination OLE DB Dates">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

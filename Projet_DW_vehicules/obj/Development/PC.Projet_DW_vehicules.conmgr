@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="PC.Projet_DW_vehicules"
+  DTS:DTSID="{1740AED0-8B86-4C04-AD2B-2CC5DD1DFA14}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=PC;Initial Catalog=Projet_DW_vehicules;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Projet_DW_vehicules-{1740AED0-8B86-4C04-AD2B-2CC5DD1DFA14}PC.Projet_DW_vehicules;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "Projet_DW_vehicules", "Projet_DW_vehicules.dtproj", "{D349EB79-F55C-F750-9023-84C4D63ACCFF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D349EB79-F55C-F750-9023-84C4D63ACCFF}.Development|Default.ActiveCfg = Development
+		{D349EB79-F55C-F750-9023-84C4D63ACCFF}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {26CC6EA2-E55D-4D11-8C4B-900DAF2A642C}
+	EndGlobalSection
+EndGlobal
